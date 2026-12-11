@@ -1,6 +1,7 @@
-Zayn — UX Designer Portfolio & CV Design System
+Kniges — CV Design System
+
 1. Overview
-Zayn is a single-page portfolio and CV template designed for UX professionals to present their work, experience, and personal brand in a polished, responsive format. The template integrates project showcases with a structured resume section, allowing designers to tell a complete professional story in one place. It is built for Hostinger’s drag-and-drop website builder, meaning every element—fonts, colors, spacing, and content—can be customized without code, though the underlying design language remains consistent with Hostinger’s “Progressive Minimalism” aesthetic. The template is fully mobile-responsive and includes pre-built sections for hero, projects, about, experience, and contact.
+Kniges is a single-page portfolio and CV template designed for UX professionals to present their work, experience, and personal brand in a polished, responsive format. The template integrates project showcases with a structured resume section, allowing designers to tell a complete professional story in one place. It is built for Hostinger’s drag-and-drop website builder, meaning every element—fonts, colors, spacing, and content—can be customized without code, though the underlying design language remains consistent with Hostinger’s “Progressive Minimalism” aesthetic. The template is fully mobile-responsive and includes pre-built sections for hero, projects, about, experience, and contact.
 
 2. Design Principles
 Principle	What It Means
@@ -8,6 +9,7 @@ Clarity over decoration	Every element serves a purpose. Whitespace is generous, 
 Professional warmth	The system balances technical precision with approachability through a low-contrast geometric sans-serif and restrained use of accent color.
 Modular by nature	Sections are independent blocks that can be reordered, duplicated, or removed, reflecting the modularity of modern UX work.
 Responsive first	Layouts collapse gracefully from desktop to tablet to mobile without breaking hierarchy or readability.
+
 3. Color Palette
 The template draws from Hostinger’s brand-adjacent palette, which uses deep purples and vibrant accents to convey clarity, speed, and technological confidence. The core palette is intentionally limited so that project imagery and typography do the heavy lifting.
 
@@ -106,7 +108,7 @@ Breakpoint	Behavior
 The template is explicitly marketed as “responsive” and “mobile-optimized,” meaning these breakpoints are built into the template’s CSS rather than left to the user.
 
 9. Motion & Interaction
-Motion in the Zayn template should be functional, not decorative. It guides attention without delaying the user.
+Motion in the Kniges template should be functional, not decorative. It guides attention without delaying the user.
 
 Trigger	Effect	Duration / Easing
 Page load (hero)	Fade-up + slight scale (0.98 → 1)	600ms, cubic-bezier(0.4, 0, 0.2, 1)
