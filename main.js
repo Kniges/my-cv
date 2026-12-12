@@ -305,6 +305,173 @@
   }
 
   /* ========================================================================
+     Brands carousel — slow auto-scroll with drag/swipe control
+     ======================================================================== */
+
+  var brandTrack = doc.getElementById('brands-track');
+
+  if (brandTrack) {
+    var brandItems = Array.prototype.slice.call(brandTrack.children);
+    var brandSetWidth = 0;
+    var brandPos = brandTrack.scrollLeft;
+    var brandSpeed = 20;
+    var brandPointer = null;
+    var brandTouch = false;
+    var brandHover = false;
+    var brandFocused = false;
+    var brandOnScreen = false;
+    var brandHidden = doc.hidden;
+    var brandLastTime = null;
+
+    for (var brandCopy = 0; brandCopy < 3; brandCopy++) {
+      brandItems.forEach(function (item) {
+        var clone = item.cloneNode(true);
+
+        clone.setAttribute('aria-hidden', 'true');
+        brandTrack.appendChild(clone);
+      });
+    }
+
+    var measureBrands = function () {
+      var first = brandTrack.children[0];
+      var firstClone = brandTrack.children[brandItems.length];
+
+      brandSetWidth = firstClone.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    };
+
+    var wrapBrands = function () {
+      if (!brandSetWidth) {
+        return;
+      }
+
+      while (brandPos >= brandSetWidth) {
+        brandPos -= brandSetWidth;
+      }
+
+      while (brandPos < 0) {
+        brandPos += brandSetWidth;
+      }
+    };
+
+    measureBrands();
+
+    window.addEventListener('resize', function () {
+      measureBrands();
+      wrapBrands();
+      brandTrack.scrollLeft = brandPos;
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        brandOnScreen = entries[0].isIntersecting;
+      }, { rootMargin: '100px 0px' }).observe(brandTrack);
+    } else {
+      brandOnScreen = true;
+    }
+
+    doc.addEventListener('visibilitychange', function () {
+      brandHidden = doc.hidden;
+      brandLastTime = null;
+    });
+
+    if (window.matchMedia('(hover: hover)').matches) {
+      brandTrack.addEventListener('mouseenter', function () {
+        brandHover = true;
+      });
+
+      brandTrack.addEventListener('mouseleave', function () {
+        brandHover = false;
+      });
+    }
+
+    brandTrack.addEventListener('focusin', function () {
+      brandFocused = brandTrack.matches(':focus-visible');
+    });
+
+    brandTrack.addEventListener('focusout', function () {
+      brandFocused = false;
+    });
+
+    brandTrack.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'touch') {
+        return;
+      }
+
+      brandPointer = {
+        id: event.pointerId,
+        x: event.clientX,
+        start: brandPos
+      };
+
+      brandTrack.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+
+    brandTrack.addEventListener('pointermove', function (event) {
+      if (!brandPointer || event.pointerId !== brandPointer.id) {
+        return;
+      }
+
+      brandPos = brandPointer.start - (event.clientX - brandPointer.x);
+      wrapBrands();
+      brandTrack.scrollLeft = brandPos;
+    });
+
+    var endBrandDrag = function (event) {
+      if (!brandPointer || (event && event.pointerId !== brandPointer.id)) {
+        return;
+      }
+
+      if (brandTrack.hasPointerCapture(brandPointer.id)) {
+        brandTrack.releasePointerCapture(brandPointer.id);
+      }
+
+      brandPointer = null;
+    };
+
+    brandTrack.addEventListener('pointerup', endBrandDrag);
+    brandTrack.addEventListener('pointercancel', endBrandDrag);
+
+    brandTrack.addEventListener('touchstart', function () {
+      brandTouch = true;
+    }, { passive: true });
+
+    brandTrack.addEventListener('touchend', function () {
+      brandTouch = false;
+    }, { passive: true });
+
+    brandTrack.addEventListener('touchcancel', function () {
+      brandTouch = false;
+    }, { passive: true });
+
+    var animateBrands = function (now) {
+      if (brandLastTime === null) {
+        brandLastTime = now;
+      }
+
+      var delta = Math.min(now - brandLastTime, 64) / 1000;
+      brandLastTime = now;
+
+      if (!brandPointer && Math.abs(brandTrack.scrollLeft - brandPos) > 1) {
+        brandPos = brandTrack.scrollLeft;
+      }
+
+      var paused = brandPointer || brandTouch || brandHover || brandFocused ||
+        brandHidden || !brandOnScreen || reduceMotion.matches;
+
+      if (!paused && brandSetWidth > 0) {
+        brandPos += brandSpeed * delta;
+        wrapBrands();
+        brandTrack.scrollLeft = brandPos;
+      }
+
+      window.requestAnimationFrame(animateBrands);
+    };
+
+    window.requestAnimationFrame(animateBrands);
+  }
+
+  /* ========================================================================
      Scroll reveal
      ======================================================================== */
 

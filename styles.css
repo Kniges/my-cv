@@ -1021,7 +1021,59 @@ h3 {
 }
 
 /* ==========================================================================
-   12. About
+   12. Brands
+   ========================================================================== */
+
+.brands-track {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.brands-track:active {
+  cursor: grabbing;
+}
+
+.brands-track::-webkit-scrollbar {
+  display: none;
+}
+
+.brands-track:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.brand-card {
+  display: grid;
+  flex: 0 0 clamp(190px, 17vw, 300px);
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  padding: clamp(14px, 1.5vw, 24px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.brand-card img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   13. About
    ========================================================================== */
 
 .about-grid {
@@ -1100,7 +1152,7 @@ h3 {
 }
 
 /* ==========================================================================
-   13. Timeline
+   14. Timeline
    ========================================================================== */
 
 .timeline {
@@ -1202,7 +1254,7 @@ h3 {
 }
 
 /* ==========================================================================
-   14. Contact
+   15. Contact
    ========================================================================== */
 
 .contact {
@@ -1381,7 +1433,7 @@ h3 {
 }
 
 /* ==========================================================================
-   15. Scroll reveal
+   16. Scroll reveal
    ========================================================================== */
 
 .js [data-reveal] {
@@ -1404,7 +1456,7 @@ h3 {
 }
 
 /* ==========================================================================
-   16. Responsive
+   17. Responsive
    ========================================================================== */
 
 @media (max-width: 1080px) {
@@ -1625,7 +1677,7 @@ h3 {
 }
 
 /* ==========================================================================
-   17. Mobile navigation
+   18. Mobile navigation
    ========================================================================== */
 
 .mobile-nav {
@@ -1762,7 +1814,7 @@ h3 {
 }
 
 /* ==========================================================================
-   18. Reduced motion
+   19. Reduced motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1807,7 +1859,7 @@ h3 {
 }
 
 /* ==========================================================================
-   19. Print — a clean, paper-friendly CV
+   20. Print — a clean, paper-friendly CV
    ========================================================================== */
 
 @media print {
@@ -1925,6 +1977,29 @@ h3 {
   .chip {
     font-size: 7.5pt;
     padding: 1px 5px;
+  }
+
+  .brands-track {
+    flex-wrap: wrap;
+    gap: 4mm;
+    overflow: visible;
+    cursor: auto;
+  }
+
+  .brand-card[aria-hidden="true"] {
+    display: none;
+  }
+
+  .brand-card {
+    flex: 0 0 calc((100% - 12mm) / 4);
+    aspect-ratio: auto;
+    min-height: 24mm;
+    padding: 4mm;
+    break-inside: avoid;
+  }
+
+  .brand-card img {
+    max-height: 16mm;
   }
 
   .about-grid {
